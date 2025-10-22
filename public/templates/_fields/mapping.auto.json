@@ -1,0 +1,43 @@
+{
+  "Subscription Pack Companies.pdf": {
+    "fullName": "Name of Account",
+    "address": "Registered Office",
+    "email": "Email",
+    "phone": "Telephone",
+    "shareClass": "Amount Class A2",
+    "subscriptionAmount": "Subscription Amount in Words"
+  },
+  "FATCA_CRS_individual_self_cert_final_Dec_15.pdf": {
+    "fullName": "Account Holder Name",
+    "birthDate": "Date of Birth ddmmyyyy",
+    "address": "Number  Street",
+    "countryOfBirth": "Place and Country of Birth"
+  },
+  "Subscription Pack Individuals.pdf": {
+    "fullName": "Name of Account",
+    "address": "Address",
+    "email": "Email",
+    "phone": "Telephone",
+    "shareClass": "Amount Class A2",
+    "subscriptionAmount": "Subscription Amount in Words"
+  },
+  "KYC Client Questionnaire - Feb 2022.pdf": {
+    "fullName": "Full Name as it appears on Passport",
+    "birthDate": "Date of Birth",
+    "address": "Residential Address",
+    "nationality": "Nationalityies",
+    "countryOfBirth": "Place of Birth",
+    "occupation": "Occupation",
+    "phone": "Contact details",
+    "sourceOfFunds": "Source of Funds refer to guidance set out on the first page",
+    "sourceOfWealth": "Source of Wealth may be required where simplified due",
+    "isPEP": "If yes please provide name of PEP andor RCA and"
+  },
+  "Netz_Private_Credit_Fund_-_Main_Subscription_Documents_-_FINAL Compacted.pdf": {
+    "fullName": "Bank Name",
+    "email": "Email",
+    "shareClass": "Class",
+    "subscriptionAmount": "Subscription Amount"
+  },
+  "Source_of_Funds_and_Wealth_Form.pdf": {}
+}

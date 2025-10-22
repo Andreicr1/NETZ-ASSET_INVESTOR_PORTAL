@@ -1,446 +1,215 @@
-# 🏦 Portal do Investidor - Netz Asset Offshore
+# Investor Portal
 
-Portal digital completo e profissional para gerenciar subscrições de cotas no **Netz Private Credit Fund**.
+Production‑grade web application for managing investor onboarding, subscriptions and documents. The project ships a modern React + TypeScript frontend and an AWS‑native backend (API Gateway + Lambda) with secure storage and signing workflows.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![React](https://img.shields.io/badge/React-18.2-61dafb.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178c6.svg)
-![Tailwind](https://img.shields.io/badge/Tailwind-4.0-38bdf8.svg)
+## Overview
 
----
+- Frontend: React 18, TypeScript, Vite, component library (ShadCN‑style components) and custom UI.
+- Backend: AWS API Gateway (HTTP API) + Lambda (Node.js 20) implementing all routes in a single handler.
+- Storage and state: Amazon S3 for files (uploads, templates, finalized subscriptions) and DynamoDB as a key‑value store.
+- Authentication: Amazon Cognito (Hosted UI/OIDC). The frontend sends the Cognito ID token as `Authorization: Bearer` to the API.
+- Secrets: AWS Secrets Manager for third‑party credentials (e.g., Dropbox Sign).
+- PDFs: Local scripts to inspect fields, generate mappings, and fill PDFs using pdf‑lib.
+- Signatures: Dropbox Sign integration driven by credentials in Secrets Manager and a webhook endpoint in the API.
 
-## 📋 Índice
+## Architecture
 
-- [Visão Geral](#visão-geral)
-- [Funcionalidades](#funcionalidades)
-- [Tecnologias](#tecnologias)
-- [Instalação](#instalação)
-- [Configuração](#configuração)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [Páginas Principais](#páginas-principais)
-- [Integrações](#integrações)
-- [Design System](#design-system)
-- [Deployment](#deployment)
-- [Contribuindo](#contribuindo)
+- API Gateway HTTP API → Lambda (`backend/handler.ts`) → router (`backend/routes.ts`).
+- S3 buckets: `uploads`, `templates`, and `subscriptions` (private, SSL enforced, versioned, no public access).
+- DynamoDB KV table for subscriptions, snapshots, documents, tickets, and related metadata.
+- Cognito User Pool + App Client (SPA). Hosted UI optional; the frontend injects the ID token into API calls.
+- Secrets Manager entry for Dropbox Sign credentials (API key, Client ID, Account ID, optional app secret and webhook token).
 
----
+Infrastructure as code is defined in `infra/lib/app-stack.ts` (AWS CDK, TypeScript). The stack outputs the API URL, bucket names, table name, user pool identifiers, and the the secrets ARN.
 
-## 🎯 Visão Geral
+## Prerequisites
 
-O **Portal do Investidor Netz Asset Offshore** é uma plataforma digital exclusiva para investidores gerenciarem suas subscrições no Netz Private Credit Fund. O portal oferece uma experiência completa, desde o cadastro inicial até o acompanhamento de investimentos.
+- Node.js 20+
+- npm
+- AWS account with credentials configured in your environment (AWS CLI)
+- Dropbox Sign account (only if enabling signature flows)
 
-### Características Principais
+## Quick Start (Local)
 
-- ✅ **12 Páginas Completas**: Login, Dashboard, Formulário de Subscrição Multi-Step, Documentos, Perfil, Suporte e mais
-- ✅ **Sistema de Estados**: Fluxo completo do investidor (new → draft → pending → approved/rejected)
-- ✅ **Formulário Avançado**: 7 etapas com validação, auto-save e indicador de progresso
-- ✅ **Integrações Robustas**: Supabase, DropboxSign, AWS Cognito, ViaCEP
-- ✅ **Design Profissional**: Paleta corporativa, tipografia Inter, layout responsivo
-- ✅ **Compliance**: PEP, AML, FATCA checks integrados
-
----
-
-## 🚀 Funcionalidades
-
-### Autenticação e Cadastro
-- Login seguro com AWS Cognito
-- Recuperação de senha
-- Verificação de e-mail
-- Redirecionamento inteligente baseado no status do investidor
-
-### Formulário de Subscrição (7 Etapas)
-1. **Tipo de Investidor**: Seleção entre Pessoa Física ou Jurídica
-2. **Informações Pessoais/Empresariais**: Dados básicos do investidor
-3. **Endereço**: Busca automática por CEP (ViaCEP)
-4. **Documentação**: Upload drag & drop de documentos
-5. **Informações Financeiras**: Valor de investimento, origem dos recursos
-6. **Compliance**: Declarações PEP, AML, FATCA
-7. **Revisão e Assinatura**: Preenchimento de PDF e assinatura via DropboxSign
-
-### Dashboard do Investidor
-- Resumo de investimentos
-- Gráficos de performance (Recharts)
-- Documentos para download
-- Ações rápidas (Nova subscrição, Visualizar documentos, Contato)
-
-### Gerenciamento de Documentos
-- Visualização de todos os documentos
-- Download de contratos e relatórios
-- Upload de documentos adicionais
-- Status de cada documento (Pendente, Aprovado, Rejeitado)
-
-### Sistema de Suporte
-- Formulário de contato
-- FAQs
-- Status de tickets
-- Notificações por e-mail
-
----
-
-## 🛠️ Tecnologias
-
-### Frontend
-- **React 18.2** - Framework UI
-- **TypeScript 5.3** - Type safety
-- **Vite 5.0** - Build tool
-- **Tailwind CSS 4.0** - Styling
-- **React Router 6** - Navegação
-- **React Hook Form 7.55** - Formulários
-- **Zod 3.22** - Validação de schemas
-
-### Backend & Infraestrutura
-- **Supabase** - Backend as a Service (Database, Auth, Storage)
-- **AWS Cognito** - Gerenciamento de usuários e autenticação
-- **Deno** - Runtime para Edge Functions
-
-### Integrações Externas
-- **DropboxSign (HelloSign)** - Assinatura eletrônica de documentos
-- **FDF (PDF Form Data)** - Preenchimento automático de PDFs
-- **ViaCEP** - Busca de endereços por CEP
-
-### UI Components
-- **Heroicons** - Ícones (24/outline)
-- **Recharts** - Gráficos e visualizações
-- **Sonner** - Toast notifications
-- **ShadCN UI** - Biblioteca de componentes
-
----
-
-## 📦 Instalação
-
-### Pré-requisitos
-
-- Node.js 20+ instalado
-- npm ou yarn
-- Conta no Supabase
-- Conta no DropboxSign (opcional)
-- Conta AWS (para Cognito - opcional)
-
-### Passos
-
-```bash
-# 1. Clone o repositório
-git clone https://gitlab.com/andreirachadel07/netz-asset-investor-portal.git
-cd netz-asset-investor-portal
-
-# 2. Instale as dependências
+1) Install dependencies
+```
 npm install
+```
 
-# 3. Configure as variáveis de ambiente
+2) Configure environment
+```
 cp .env.example .env
-# Edite o arquivo .env com suas credenciais
+# Edit .env with your API base URL and Cognito values
+```
 
-# 4. Execute o projeto
+3) Run the app
+```
 npm run dev
-
-# O portal estará disponível em http://localhost:3000
+# available at http://localhost:3003
 ```
 
----
+The frontend initializes the API client and Cognito configuration from the `.env` file via `utils/aws/init.ts`. When the Hosted UI is enabled, the OIDC bridge component attaches the current ID token to outgoing API requests.
 
-## ⚙️ Configuração
+## Environment Variables
 
-### Variáveis de Ambiente
+Use `.env.example` as a reference. Key entries:
 
-Crie um arquivo `.env` na raiz do projeto:
+- API
+  - `VITE_API_BASE_URL` (or `VITE_API_URL`): base URL of the HTTP API output by the CDK stack.
 
-```env
-# Supabase (OBRIGATÓRIO)
-SUPABASE_URL=https://seu-projeto.supabase.co
-SUPABASE_ANON_KEY=sua-chave-publica
-SUPABASE_SERVICE_ROLE_KEY=sua-chave-privada
+- Cognito
+  - `VITE_COGNITO_REGION` (or `VITE_AWS_COGNITO_REGION`)
+  - `VITE_COGNITO_USER_POOL_ID` (or `VITE_AWS_COGNITO_USER_POOL_ID`)
+  - `VITE_COGNITO_USER_POOL_CLIENT_ID` (or `VITE_AWS_COGNITO_CLIENT_ID`)
+  - `VITE_COGNITO_DOMAIN` (host only, no protocol)
+  - `VITE_COGNITO_REDIRECT_SIGNIN`, `VITE_COGNITO_REDIRECT_SIGNOUT` (optional; sensible defaults)
+  - `VITE_COGNITO_RESPONSE_TYPE` (default `code`)
+  - `VITE_COGNITO_REDIRECT_PATH` (default `/callback`)
+  - `VITE_COGNITO_SCOPES` (default `openid email phone profile`)
 
-# DropboxSign (OBRIGATÓRIO para assinaturas)
-DROPBOX_SIGN_API_KEY=sua-api-key
+- Uploads (S3)
+  - `VITE_USE_AWS_UPLOAD=true`
+  - `VITE_UPLOADS_BUCKET`, `VITE_TEMPLATES_BUCKET` (optional, informational)
 
-# AWS Cognito (OPCIONAL)
-AWS_COGNITO_USER_POOL_ID=us-east-1_XXXXXXXX
-AWS_COGNITO_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxxx
-AWS_COGNITO_REGION=us-east-1
+## Deploying Infrastructure (AWS CDK)
+
+1) Bootstrap and deploy the stack
+```
+cd infra
+npm install
+npx cdk bootstrap
+npx cdk deploy
 ```
 
-### Configuração do Supabase
+2) Capture outputs
 
-1. Crie um projeto no [Supabase](https://supabase.com)
-2. Execute as migrations em `supabase/migrations/`
-3. Configure as políticas RLS (Row Level Security)
-4. Crie os buckets de storage: `make-df2ec3d6-documents`, `make-df2ec3d6-signatures`
+- API endpoint (ApiUrl)
+- UserPoolId and UserPoolClientId
+- UploadsBucketName, TemplatesBucketName, SubscriptionsBucketName
+- KVTableName
+- DropboxSignSecretArn
 
-### Configuração do DropboxSign
+3) Configure Dropbox Sign credentials in Secrets Manager
 
-1. Crie uma conta no [DropboxSign](https://www.hellosign.com/)
-2. Obtenha a API Key em Settings → API
-3. Configure os webhooks (opcional)
-
----
-
-## 📁 Estrutura do Projeto
-
+Update the secret created by the stack (use the ARN output):
 ```
-netz-asset-investor-portal/
-├── components/              # Componentes React
-│   ├── pages/              # Páginas completas
-│   │   ├── Login.tsx
-│   │   ├── Dashboard.tsx
-│   │   ├── Subscription.tsx
-│   │   └── ...
-│   ├── ui/                 # Componentes ShadCN
-│   ├── ActionCard.tsx      # Card de ação
-│   ├── InfoCard.tsx        # Card de informação
-│   ├── Header.tsx          # Header do portal
-│   ├── Sidebar.tsx         # Menu lateral
-│   └── ...
-├── supabase/
-│   └── functions/
-│       └── server/         # Edge Functions
-│           ├── index.tsx   # Servidor Hono
-│           └── kv_store.tsx # KV Store utilities
-├── utils/
-│   ├── supabase/
-│   │   ├── client.tsx      # Cliente Supabase
-│   │   └── info.tsx        # Informações do projeto
-│   └── dropbox-sign.ts     # Integração DropboxSign
-├── styles/
-│   └── globals.css         # Estilos globais + tokens
-├── types/
-│   └── dropbox-sign.d.ts   # Type definitions
-├── App.tsx                 # Componente principal
-├── main.tsx                # Entry point
-└── package.json
+aws secretsmanager put-secret-value \
+  --secret-id <YOUR_SECRET_ARN_OR_NAME> \
+  --secret-string '{
+    "apiKey": "<YOUR_API_KEY>",
+    "clientId": "<YOUR_CLIENT_ID>",
+    "accountId": "<YOUR_ACCOUNT_ID>",
+    "appSecret": "<OPTIONAL_APP_SECRET>",
+    "webhookToken": "<OPTIONAL_WEBHOOK_TOKEN>"
+  }'
 ```
 
----
+4) Set frontend environment
 
-## 📄 Páginas Principais
+Populate `.env` with the API URL and Cognito values from the stack outputs and run `npm run dev`.
 
-### 1. Login (`/login`)
-- Autenticação com e-mail/senha
-- Link para recuperação de senha
-- Redirecionamento baseado no status do usuário
+## Backend Endpoints (Representative)
 
-### 2. Dashboard (`/dashboard`)
-- Visão geral dos investimentos
-- Gráficos de performance
-- Ações rápidas
-- **Acesso**: Apenas investidores aprovados
+Implemented in `backend/routes.ts` and served by the Lambda handler.
 
-### 3. Nova Subscrição (`/subscription`)
-- Formulário multi-step de 7 etapas
-- Auto-save em drafts
-- Indicador de progresso
-- Validação por etapa
+- Health and diagnostics
+  - `GET /healthz`, `GET /health`, `GET /version`
+  - `GET /auth-check` — verifies the Cognito ID token when auth is required
 
-### 4. Documentos (`/documents`)
-- Lista de todos os documentos
-- Download de contratos
-- Upload de documentos adicionais
-- Status de aprovação
+- S3 presigned URLs
+  - `POST /s3/presign` → `{ url, method, headers? }` for `put` and `get`
 
-### 5. Perfil (`/profile`)
-- Informações pessoais/empresariais
-- Edição de dados
-- Troca de senha
-- Preferências
+- Subscriptions and snapshots (sample subset)
+  - `POST /subscriptions` — create/update subscription
+  - `GET /subscriptions/:id` — fetch by id
+  - `GET /users/:userId/subscriptions` — list by user
+  - `POST /subscriptions/:id/snapshot` — store form snapshot
 
-### 6. Suporte (`/support`)
-- Formulário de contato
-- FAQs
-- Histórico de tickets
+- Dropbox Sign (configuration endpoints)
+  - `GET /signatures/client-id`
+  - `GET /signatures/account-id`
+  - Webhook endpoint under `/webhooks/dropbox-sign` (exact path depends on deployed stage mapping)
 
-### 7. Página de Espera (`/waiting`)
-- Exibida para status "pending"
-- Informações sobre o processo de análise
-- Tempo estimado: 2-3 semanas
+Notes
+- Authentication is validated with Cognito JWTs (`aws-jwt-verify`). A Lambda env var can allow optional auth for selected environments.
+- Routes may be reachable with or without a stage prefix depending on the API Gateway configuration. Use the exact URL from the stack output.
 
-### 8. Confirmação (`/confirmation`)
-- Exibida após submissão do formulário
-- Próximos passos
-- Link para dashboard (se aprovado)
+## Frontend Integration
 
-### 9-11. Erros (`/404`, `/500`)
-- Páginas de erro personalizadas
-- Link de retorno ao portal
+- API client: `utils/aws/api-client.ts` — attaches `Authorization: Bearer <id_token>` when available.
+- Cognito: `utils/aws/cognito.ts` — Amplify‑based configuration; Hosted UI optional.
+- Initialization: `utils/aws/init.ts` — reads `.env` and wires both API and Cognito.
+- OIDC bridge: `components/OidcBridge.tsx` — propagates the active ID token to the API client and triggers redirect when unauthenticated.
+- Uploads: `utils/upload.ts` — presigned S3 upload and optional presigned download URL generation.
 
-### 12. Recuperação de Senha (`/forgot-password`, `/reset-password`)
-- Fluxo completo de reset de senha
+## PDF Tooling
 
----
+Scripts for local inspection and filling of PDFs (Node, pdf‑lib):
 
-## 🔗 Integrações
-
-### Supabase
-```typescript
-import { createClient } from './utils/supabase/client'
-
-const supabase = createClient()
+- Inspect form fields and generate index
+```
+npm run inspect:templates
+# writes to public/templates/_fields
 ```
 
-**Funcionalidades:**
-- ✅ Autenticação de usuários
-- ✅ Database (KV Store)
-- ✅ Storage (documentos e assinaturas)
-- ✅ Edge Functions (servidor backend)
-
-### DropboxSign
-```typescript
-import { createSignatureRequest } from './utils/dropbox-sign'
-
-await createSignatureRequest({
-  signers: [{ name: 'João', email: 'joao@example.com' }],
-  files: [pdfBuffer]
-})
+- Generate heuristic auto‑mapping (`ui → PDF fields`)
+```
+node scripts/generate-auto-mapping.mjs
 ```
 
-**Funcionalidades:**
-- ✅ Criação de pedidos de assinatura
-- ✅ Webhook para status updates
-- ✅ Download de documentos assinados
-
-### ViaCEP
-```typescript
-const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`)
-const address = await response.json()
+- Fill PDFs from a sample payload
+```
+node scripts/fill-pdfs.mjs [scripts/sample-payload.json]
+# outputs to public/generated
 ```
 
-**Funcionalidades:**
-- ✅ Busca automática de endereço por CEP
-- ✅ Preenchimento automático de campos
-
----
-
-## 🎨 Design System
-
-### Paleta de Cores
-
-```css
---netz-blue-dark: #1E3A5F;        /* Bordas fortes */
---netz-blue-sidebar: #0f3c6e;     /* Sidebar */
---netz-blue-button: #154a84;      /* Botões primários */
---netz-bg-primary: #FAFBFC;       /* Fundo principal */
---netz-text-primary: #1a2332;     /* Texto principal */
---netz-border-medium: #D1D9E3;    /* Bordas padrão */
+- Inspect values in a filled PDF
+```
+npm run inspect:values
+# or: node scripts/inspect-pdf-values.mjs <path-to-pdf>
 ```
 
-### Tipografia
+Overlay configuration for non‑fillable PDFs is supported via `public/templates/_fields/*.overlay.json`.
 
-- **Fonte**: Inter (Google Fonts)
-- **H1**: 36px, Bold (700)
-- **H2**: 18px, Bold (700)
-- **P**: 14px, Regular (400)
+## Dropbox Sign Integration
 
-### Componentes
+- Credentials are loaded from AWS Secrets Manager at runtime and cached in the Lambda execution environment.
+- The webhook handler accepts JSON, `application/x-www-form-urlencoded`, or multipart payloads depending on the provider.
+- Use the API base URL from stack outputs to compose the final callback path. Validation scripts are available in the repository to probe paths and send test events.
 
-Todos os componentes seguem as diretrizes em `Guidelines.md`:
-- Bordas sutis (1px)
-- Border radius de 12px para cards
-- Sombras leves (shadow-sm)
-- Design limpo e minimalista
+## Security
 
----
+- Enforce least‑privilege IAM policies for Lambda access to S3, DynamoDB, and Secrets Manager.
+- Keep CORS restrictive in production; allow only the frontend origin in the API configuration.
+- Never commit secrets. Store third‑party credentials exclusively in Secrets Manager.
+- Treat PII and financial data carefully: minimize logging, scrub sensitive fields, and rotate credentials regularly.
 
-## 🚢 Deployment
+## Directory Structure (Abbreviated)
 
-### GitLab CI/CD
+- `components/` — UI components, pages, and helpers
+- `utils/aws/` — API client, Cognito configuration, initialization
+- `backend/` — Lambda handler, router, DynamoDB KV wrapper
+- `infra/` — AWS CDK app and stack definition
+- `public/templates/` — PDF templates and derived metadata (`_fields`)
+- `scripts/` — PDF inspection/mapping/filling utilities and local tools
 
-O projeto inclui pipeline configurado (`.gitlab-ci.yml`):
+## Development
 
-```yaml
-stages:
-  - test
-  - build
-  - deploy
-```
+- Lint: `npm run lint` (ESLint flat config)
+- TypeScript: prefer explicit types and avoid `any`
+- UI: follow the existing component patterns and the guidelines in the repository for typography, borders, and spacing
 
-**Stages:**
-1. **Test**: Lint e security check
-2. **Build**: Build de produção
-3. **Deploy**: Deploy manual para staging/production
+## Troubleshooting
 
-### Configuração GitLab
+- Authentication
+  - Confirm `VITE_COGNITO_*` variables and Hosted UI domain are correct
+  - Inspect `utils/aws/cognito.ts` helpers to verify configuration
 
-1. **Variables** (Settings → CI/CD → Variables):
-   - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY` (Masked)
-   - `DROPBOX_SIGN_API_KEY` (Masked)
+- API connectivity
+  - Verify `VITE_API_BASE_URL` points to the deployed API endpoint
+  - Check API Gateway logs and Lambda CloudWatch logs for errors
 
-2. **Protected Branches**:
-   - Branch `main` protegida
-   - Merge Requests obrigatórios
+- File uploads
+  - Ensure the presign route is reachable and that the upload PUT uses the exact `content-type`
+  - Confirm the Lambda role has S3 read/write access on the target bucket
 
-### Deploy Manual
-
-```bash
-# Build de produção
-npm run build
-
-# Preview local
-npm run preview
-
-# Deploy (configure seu comando)
-# Exemplo: scp -r dist/* user@server:/var/www/portal
-```
-
----
-
-## 🤝 Contribuindo
-
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/MinhaFeature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona MinhaFeature'`)
-4. Push para a branch (`git push origin feature/MinhaFeature`)
-5. Abra um Merge Request
-
-### Guidelines de Código
-
-- Siga o ESLint configurado
-- Use TypeScript com tipos explícitos
-- Siga as diretrizes de design em `Guidelines.md`
-- Adicione testes quando possível
-- Documente funções complexas
-
----
-
-## 📚 Documentação Adicional
-
-- [Guidelines.md](./Guidelines.md) - Diretrizes completas de design e desenvolvimento
-- [FLUXO_INVESTIDOR.md](./FLUXO_INVESTIDOR.md) - Fluxo de estados do investidor
-- [INTEGRATION_GUIDE.md](./INTEGRATION_GUIDE.md) - Guia de integração AWS Cognito
-- [SUPABASE_INTEGRATION.md](./SUPABASE_INTEGRATION.md) - Guia de integração Supabase
-- [DROPBOX_SIGN_INTEGRATION.md](./DROPBOX_SIGN_INTEGRATION.md) - Guia de integração DropboxSign
-
----
-
-## 📞 Suporte
-
-Para suporte, entre em contato:
-
-- **Email**: suporte@netzasset.com
-- **Website**: https://netzasset.com
-- **GitLab Issues**: https://gitlab.com/andreirachadel07/netz-asset-investor-portal/issues
-
----
-
-## 📝 Licença
-
-Este projeto é propriedade privada da **Netz Asset Offshore**.  
-Todos os direitos reservados © 2025 Netz Asset Offshore.
-
----
-
-## 🏆 Créditos
-
-Desenvolvido com ❤️ para a Netz Asset Offshore.
-
-**Tecnologias principais:**
-- React + TypeScript
-- Tailwind CSS 4.0
-- Supabase
-- Vite
-
----
-
-**Versão**: 1.0.0  
-**Última atualização**: Janeiro 2025
-#   N E T Z - A S S E T _ I N V E S T O R _ P O R T A L  
- 

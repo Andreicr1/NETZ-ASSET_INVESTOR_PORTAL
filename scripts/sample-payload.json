@@ -1,0 +1,65 @@
+{
+  "subscriptionId": "demo-sub-001",
+  "investorType": "company",
+  "formData": {
+    "fullName": "Jane Doe",
+    "email": "jane@example.com",
+    "phone": "+55 11 99999-0000",
+    "address": "Rua Exemplo, 123",
+    "city": "São Paulo",
+    "state": "SP",
+    "country": "BR",
+    "zipCode": "01234-567",
+    "cpf": "123.456.789-00",
+    "birthDate": "01/02/1980",
+    "nationality": "Brazilian",
+    "countryOfBirth": "Brazil",
+    "occupation": "Engineer",
+    "cnpj": "12.345.678/0001-99",
+    "companyName": "ACME S.A.",
+    "tradeName": "ACME",
+    "incorporationDate": "2015-05-20",
+    "companyAddress": "Av. Paulista, 1000",
+    "legalRepresentativeName": "Jane Doe",
+    "legalRepresentativeCpf": "123.456.789-00",
+    "legalRepresentativePosition": "Director",
+    "isPEP": "no",
+    "pepDetails": "",
+    "pepPosition": "",
+    "pepCountry": "",
+    "isUsCitizen": "no",
+    "ustin": "",
+    "taxResidencies": [
+      { "country": "BR", "tin": "BR-123456789" },
+      { "country": "PT", "tin": "PT-987654321" }
+    ],
+    "sourceOfWealth": "Business profits",
+    "sourceOfFunds": "Bank transfer from operating account",
+    "wealthDetails": "Proceeds accumulated from company profits over 5 years.",
+    "employerName": "ACME S.A.",
+    "subscriptionAmount": "100000",
+    "shareClass": "A",
+    "termsAccepted": true
+  },
+  "signers": [
+    {
+      "name": "Jane Doe",
+      "date": "2025-10-18",
+      "email": "jane@example.com",
+      "capacity": "Director"
+    },
+    {
+      "name": "John Smith",
+      "date": "2025-10-18",
+      "email": "john@example.com",
+      "capacity": "Director"
+    }
+  ],
+  "checkboxChoices": {
+    "Netz_Private_Credit_Fund_-_Main_Subscription_Documents_-_FINAL Compacted.pdf": {
+      "Eligible Investor An investor who meets the requirements of an eligible investor as": true,
+      "NonUS Person and NonCayman Islands Resident I amWe are neither a citizen": true
+    },
+    "KYC Client Questionnaire - Feb 2022.pdf": {}
+  }
+}

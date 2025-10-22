@@ -1,0 +1,493 @@
+[
+  {
+    "name": "Check Box107",
+    "type": "PDFCheckBox",
+    "required": false,
+    "readOnly": false,
+    "checked": true
+  },
+  {
+    "name": "Amount Class A2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Amount Class B2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Subscription Amount in Words",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Place of Establishment",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Share Class",
+    "type": "PDFRadioGroup",
+    "required": false,
+    "readOnly": false,
+    "options": [
+      "Classe A2 - Acumulaão",
+      "Classe B2 - Distribuição"
+    ]
+  },
+  {
+    "name": "Bank Account Number  IBAN",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Name of Account",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Comments  Other Information if necessary",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Name of Signatory",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Name of Signatory 2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Capacity 1",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Subscription Agreement Signature",
+    "type": "PDFSignature",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Subscription Agreement Signature2",
+    "type": "PDFSignature",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Date2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Capacity 2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Name of Subscriber",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Name of Subscriber 2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Registerd Office",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Coutry of Formation",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Date of Establishment",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "LegalForm",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Email",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Telephone",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "PEP",
+    "type": "PDFRadioGroup",
+    "required": false,
+    "readOnly": false,
+    "options": [
+      "PEP Yes",
+      "PEP No"
+    ]
+  },
+  {
+    "name": "Check Box Bank Low Risk",
+    "type": "PDFCheckBox",
+    "required": false,
+    "readOnly": true,
+    "checked": true
+  },
+  {
+    "name": "Other Sources Details",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Bank Name",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Bank Location",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Source of Wealth Signature",
+    "type": "PDFSignature",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Date",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "SourceOfWealth Options",
+    "type": "PDFRadioGroup",
+    "required": false,
+    "readOnly": false,
+    "options": [
+      "Poupança",
+      "Atividades de Investimento",
+      "Venda de Ativos",
+      "Divisão em divórcio",
+      "Salários",
+      "Indenização de Seguros",
+      "Lucros e Dividendos",
+      "Indenização Judicial",
+      "Herança",
+      "Vencimento de seguro de vida",
+      "Presentes",
+      "Outros"
+    ]
+  },
+  {
+    "name": "Mailing Address if different",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "City if Different",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "State if Different",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Post Code if different",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Country if different",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "US TIN Number",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "USPersonOptions",
+    "type": "PDFRadioGroup",
+    "required": false,
+    "readOnly": false,
+    "options": [
+      "Sou Cidadão Americano",
+      "Nascido US Renúncia Cidadania",
+      "1",
+      "2"
+    ]
+  },
+  {
+    "name": "Country",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Tax Identification Number",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "CRS Form Signature",
+    "type": "PDFSignature",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Post Code",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "19",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "21",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "Place of Birth",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "NameOfSignatory2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "DateOfBirthSignatory2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "PlaceOfBirthSignatory2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "AddressSignatory2",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "BeneficialOwner",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "AddressBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "DateOfBirthBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "NationalityBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "OccupationBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "BO Check Box",
+    "type": "PDFCheckBox",
+    "required": false,
+    "readOnly": false,
+    "checked": true
+  },
+  {
+    "name": "Check Box Consent Data",
+    "type": "PDFCheckBox",
+    "required": false,
+    "readOnly": false,
+    "checked": true
+  },
+  {
+    "name": "SignatureKYCZedra",
+    "type": "PDFSignature",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "PlaceofBirthBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "CityBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "PosCodeBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Registered Office",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "StateBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "PassiveNonFinancialFatca",
+    "type": "PDFCheckBox",
+    "required": false,
+    "readOnly": false,
+    "checked": true
+  },
+  {
+    "name": "PassiveNonFinancialCRS",
+    "type": "PDFCheckBox",
+    "required": false,
+    "readOnly": false,
+    "checked": false
+  },
+  {
+    "name": "SignatureFATCEntity",
+    "type": "PDFSignature",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "CountryBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "PostCodeBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "SurnameBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "FirstNameBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "MiddleNameBO",
+    "type": "PDFTextField",
+    "required": false,
+    "readOnly": false
+  },
+  {
+    "name": "PlaceOfBirthBO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Tax Identification Number BO",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "CheckBoxControlbyOwneship",
+    "type": "PDFCheckBox",
+    "required": false,
+    "readOnly": false,
+    "checked": true
+  },
+  {
+    "name": "AuthorizedSignature",
+    "type": "PDFSignature",
+    "required": true,
+    "readOnly": false
+  },
+  {
+    "name": "Capacity",
+    "type": "PDFTextField",
+    "required": true,
+    "readOnly": false
+  }
+]

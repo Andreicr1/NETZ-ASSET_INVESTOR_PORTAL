@@ -1,0 +1,30 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /make-server-df2ec3d6/webhooks/dropbox-sign",
+  "rawPath": "/make-server-df2ec3d6/webhooks/dropbox-sign",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json",
+    "user-agent": "Dropbox-Sign-Webhook/1.0"
+  },
+  "requestContext": {
+    "accountId": "123456789012",
+    "apiId": "jny3irajya",
+    "domainName": "jny3irajya.execute-api.us-east-1.amazonaws.com",
+    "domainPrefix": "jny3irajya",
+    "http": {
+      "method": "POST",
+      "path": "/make-server-df2ec3d6/webhooks/dropbox-sign",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "1.2.3.4",
+      "userAgent": "Dropbox-Sign-Webhook/1.0"
+    },
+    "requestId": "test-request-id",
+    "routeKey": "POST /make-server-df2ec3d6/webhooks/dropbox-sign",
+    "stage": "$default",
+    "time": "21/Oct/2025:12:00:00 +0000",
+    "timeEpoch": 1729512000000
+  },
+  "body": "{\"event\":{\"event_type\":\"signature_request_sent\",\"event_time\":1729512000,\"event_hash\":\"test123\"},\"signature_request\":{\"signature_request_id\":\"test_request_123\",\"test_mode\":true}}",
+  "isBase64Encoded": false
+}

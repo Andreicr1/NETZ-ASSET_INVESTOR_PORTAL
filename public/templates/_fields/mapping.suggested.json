@@ -1,0 +1,45 @@
+{
+  "FATCA_CRS_individual_self_cert_final_Dec_15.pdf": {
+    "fullName": "Account Holder Name",
+    "birthDate": "Date of Birth ddmmyyyy",
+    "countryOfBirth": "Place and Country of Birth",
+    "address.line1": "Number  Street",
+    "address.city": "CityTown",
+    "address.state": "StateProvinceCounty",
+    "address.postalCode": "Post Code",
+    "address.country": "Country",
+    "mailingAddress.line1": "Number  Street_2",
+    "mailingAddress.city": "CityTown_2",
+    "mailingAddress.state": "StateProvinceCounty_2",
+    "mailingAddress.postalCode": "Post Code_2",
+    "mailingAddress.country": "Country_2",
+    "taxResidencies[0].country": "Countrycountries of tax residencyRow1",
+    "taxResidencies[0].tinType": "Tax reference number typeRow1",
+    "taxResidencies[0].tin": "Tax reference numberRow1",
+    "taxResidencies[1].country": "Countrycountries of tax residencyRow2",
+    "taxResidencies[1].tinType": "Tax reference number typeRow2",
+    "taxResidencies[1].tin": "Tax reference numberRow2",
+    "taxResidencies[2].country": "Countrycountries of tax residencyRow3",
+    "taxResidencies[2].tinType": "Tax reference number typeRow3",
+    "taxResidencies[2].tin": "Tax reference numberRow3"
+  },
+  "KYC Client Questionnaire - Feb 2022.pdf": {
+    "fullName": "Full Name as it appears on Passport",
+    "residentialAddress": "Residential Address",
+    "birthDate": "Date of Birth",
+    "countryOfBirth": "Place of Birth",
+    "nationality": "Nationalityies",
+    "occupation": "Occupation",
+    "pepDetails": "If yes please provide name of PEP andor RCA and"
+  },
+  "Netz_Private_Credit_Fund_-_Main_Subscription_Documents_-_FINAL Compacted.pdf": {
+    "shareClass": "Class",
+    "subscriptionAmount": "Subscription Amount",
+    "email": "Email",
+    "mailingAddress": "Mailing Address if different",
+    "fullName": "NameRow1",
+    "signature": "SignatureRow1",
+    "signatureDate": "DateRow1"
+  },
+  "Source_of_Funds_and_Wealth_Form.pdf": "__no_acroform_fields__"
+}

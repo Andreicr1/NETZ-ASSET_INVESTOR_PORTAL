@@ -1,0 +1,306 @@
+[
+  {
+    "name": "Check Box107",
+    "type": "PDFCheckBox"
+  },
+  {
+    "name": "Amount Class A2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Amount Class B2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Subscription Amount in Words",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Place of Establishment",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Share Class",
+    "type": "PDFRadioGroup"
+  },
+  {
+    "name": "Bank Account Number  IBAN",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Name of Account",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Comments  Other Information if necessary",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Name of Signatory",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Name of Signatory 2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Capacity 1",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Subscription Agreement Signature",
+    "type": "PDFSignature"
+  },
+  {
+    "name": "Subscription Agreement Signature2",
+    "type": "PDFSignature"
+  },
+  {
+    "name": "Date2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Capacity 2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Name of Subscriber",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Name of Subscriber 2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Registerd Office",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Coutry of Formation",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Date of Establishment",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "LegalForm",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Email",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Telephone",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "PEP",
+    "type": "PDFRadioGroup"
+  },
+  {
+    "name": "Check Box Bank Low Risk",
+    "type": "PDFCheckBox"
+  },
+  {
+    "name": "Other Sources Details",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Bank Name",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Bank Location",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Source of Wealth Signature",
+    "type": "PDFSignature"
+  },
+  {
+    "name": "Date",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "SourceOfWealth Options",
+    "type": "PDFRadioGroup"
+  },
+  {
+    "name": "Mailing Address if different",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "City if Different",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "State if Different",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Post Code if different",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Country if different",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "US TIN Number",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "USPersonOptions",
+    "type": "PDFRadioGroup"
+  },
+  {
+    "name": "Country",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Tax Identification Number",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "CRS Form Signature",
+    "type": "PDFSignature"
+  },
+  {
+    "name": "Post Code",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "19",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "21",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Place of Birth",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "NameOfSignatory2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "DateOfBirthSignatory2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "PlaceOfBirthSignatory2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "AddressSignatory2",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "BeneficialOwner",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "AddressBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "DateOfBirthBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "NationalityBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "OccupationBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "BO Check Box",
+    "type": "PDFCheckBox"
+  },
+  {
+    "name": "Check Box Consent Data",
+    "type": "PDFCheckBox"
+  },
+  {
+    "name": "SignatureKYCZedra",
+    "type": "PDFSignature"
+  },
+  {
+    "name": "PlaceofBirthBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "CityBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "PosCodeBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Registered Office",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "StateBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "PassiveNonFinancialFatca",
+    "type": "PDFCheckBox"
+  },
+  {
+    "name": "PassiveNonFinancialCRS",
+    "type": "PDFCheckBox"
+  },
+  {
+    "name": "SignatureFATCEntity",
+    "type": "PDFSignature"
+  },
+  {
+    "name": "CountryBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "PostCodeBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "SurnameBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "FirstNameBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "MiddleNameBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "PlaceOfBirthBO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "Tax Identification Number BO",
+    "type": "PDFTextField"
+  },
+  {
+    "name": "CheckBoxControlbyOwneship",
+    "type": "PDFCheckBox"
+  },
+  {
+    "name": "AuthorizedSignature",
+    "type": "PDFSignature"
+  },
+  {
+    "name": "Capacity",
+    "type": "PDFTextField"
+  }
+]
