@@ -3,9 +3,10 @@ import {
   ArrowLeftIcon,
 } from "@heroicons/react/24/outline";
 import { Button } from "../ui/button";
+import type { AppPage } from "../../hooks/use-app-flow";
 
 interface Error404Props {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: AppPage) => void;
 }
 
 export function Error404({ onNavigate }: Error404Props) {

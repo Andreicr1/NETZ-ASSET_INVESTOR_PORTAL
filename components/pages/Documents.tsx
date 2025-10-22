@@ -7,10 +7,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
-import { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Badge } from "../ui/badge";
-import { FileUpload } from "../FileUpload";
+import { useState, useEffect, useCallback } from "react";
 import { makeServerRequest } from "../../utils/api/client";
 import { useAuthUser } from "../../utils/use-auth-user";
 
@@ -22,15 +19,7 @@ export function Documents() {
 
   const { userId } = useAuthUser();
 
-  useEffect(() => {
-    if (userId) loadDocuments();
-  }, [userId]);
-
-  useEffect(() => {
-    if (!userId) setLoading(false);
-  }, [userId]);
-
-  const loadDocuments = async () => {
+  const loadDocuments = useCallback(async () => {
     try {
       setLoading(true);
       const data = await makeServerRequest(
@@ -43,7 +32,15 @@ export function Documents() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [userId]);
+
+  useEffect(() => {
+    if (userId) {
+      loadDocuments();
+    } else {
+      setLoading(false);
+    }
+  }, [userId, loadDocuments]);
 
   const handleDownload = (doc: any) => {
     if (doc.signedUrl) {
@@ -232,3 +229,5 @@ export function Documents() {
     </div>
   );
 }
+
+

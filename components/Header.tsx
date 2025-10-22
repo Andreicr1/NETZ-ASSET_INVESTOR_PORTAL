@@ -1,5 +1,7 @@
-import { Bars3Icon } from "@heroicons/react/24/outline";
-import svgPaths from "../imports/svg-edypb64ipw";
+import {
+  Bars3Icon,
+  ArrowRightOnRectangleIcon,
+} from "@heroicons/react/24/outline";
 // Use the logo from the public folder so it works in dev/build
 const imgLogoNetzOffshoreBranco1 = "/Media/Logo%20Netz%20Offshore%20Branco.png";
 
@@ -59,33 +61,10 @@ export function Header({
           onClick={onLogout}
           className="h-[36px] rounded-[8px] flex gap-[8px] items-center pl-[16px] pr-0 py-0 hover:bg-white/10 transition-colors"
         >
-          {/* Icon */}
-          <div className="relative shrink-0 size-[16px]">
-            <svg
-              className="block size-full"
-              fill="none"
-              preserveAspectRatio="none"
-              viewBox="0 0 16 16"
-            >
-              <path
-                d={svgPaths.p335fc800}
-                stroke="white"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeOpacity="0.89"
-                strokeWidth="1"
-              />
-            </svg>
-          </div>
-
-          {/* Text */}
-          <div className="h-[20px] relative">
-            <div className="bg-clip-padding border-0 border-[transparent] border-solid box-border h-[20px]">
-              <p className="text-neutral-100 text-nowrap whitespace-pre">
-                Sair
-              </p>
-            </div>
-          </div>
+          <ArrowRightOnRectangleIcon className="h-5 w-5 text-white" />
+          <span className="text-neutral-100 text-nowrap whitespace-pre">
+            Sair
+          </span>
         </button>
       </div>
     </header>

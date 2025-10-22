@@ -6,10 +6,11 @@ import {
   PlusCircleIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
+import type { AppPage } from "../../hooks/use-app-flow";
 
 interface SidebarProps {
-  activePage: string;
-  onNavigate: (page: string) => void;
+  activePage: AppPage;
+  onNavigate: (page: AppPage) => void;
   isOpen: boolean;
   onClose: () => void;
 }
@@ -20,7 +21,7 @@ export function Sidebar({
   isOpen,
   onClose,
 }: SidebarProps) {
-  const menuItems = [
+  const menuItems: Array<{ id: AppPage; label: string; icon: typeof HomeIcon }> = [
     { id: "dashboard", label: "Dashboard", icon: HomeIcon },
     {
       id: "subscription",
@@ -40,7 +41,7 @@ export function Sidebar({
     },
   ];
 
-  const handleNavigate = (page: string) => {
+  const handleNavigate = (page: AppPage) => {
     onNavigate(page);
     if (window.innerWidth < 768) {
       onClose();
@@ -126,3 +127,4 @@ export function Sidebar({
     </>
   );
 }
+

@@ -175,7 +175,6 @@ check_file_exists "components/Header.tsx" "components/Header.tsx existe"
 check_file_exists "components/Sidebar.tsx" "components/Sidebar.tsx existe"
 check_file_exists "components/pages/Login.tsx" "Login.tsx existe"
 check_file_exists "components/pages/Dashboard.tsx" "Dashboard.tsx existe"
-check_file_exists "supabase/functions/server/index.tsx" "Backend index.tsx existe"
 check_file_exists "styles/globals.css" "globals.css existe"
 
 # ============================================================================

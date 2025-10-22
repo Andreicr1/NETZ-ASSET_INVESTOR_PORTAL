@@ -7,12 +7,13 @@ import {
 } from "@heroicons/react/24/outline";
 import { Button } from "../ui/button";
 import { useEffect, useState } from "react";
+import type { AppPage } from "../../hooks/use-app-flow";
 import { makeServerRequest } from "../../utils/api/client";
 import { useAuthUser } from "../../utils/use-auth-user";
 import { Header } from "../Header";
 
 interface SubscriptionStatusProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: AppPage) => void;
   onContinueSubscription: () => void;
 }
 
@@ -134,7 +135,7 @@ export function SubscriptionStatus({
     <div className="min-h-screen bg-[#f0f4f8]">
       {/* Header */}
       <Header 
-        onLogout={() => onNavigate("login")} 
+        onLogout={() => onNavigate("subscription")} 
         showMenu={false}
       />
 
@@ -378,3 +379,6 @@ export function SubscriptionStatus({
     </div>
   );
 }
+
+
+

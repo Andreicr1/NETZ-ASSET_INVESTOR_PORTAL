@@ -4,9 +4,10 @@ import {
 } from "@heroicons/react/24/outline";
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
 import { Button } from "../ui/button";
+import type { AppPage } from "../../hooks/use-app-flow";
 
 interface WaitingProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: AppPage) => void;
 }
 
 export function Waiting({ onNavigate }: WaitingProps) {

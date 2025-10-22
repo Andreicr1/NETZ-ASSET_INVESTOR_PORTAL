@@ -4,36 +4,33 @@ import {
   XMarkIcon,
   CheckIcon,
 } from "@heroicons/react/24/outline";
+import type { AppPage } from "../hooks/use-app-flow";
 import { Button } from "./ui/button";
 
 interface QuickNavProps {
-  onNavigate: (page: string) => void;
-  currentPage?: string;
+  onNavigate: (page: AppPage) => void;
+  currentPage?: AppPage;
 }
 
-export function QuickNav({
-  onNavigate,
-  currentPage,
-}: QuickNavProps) {
-  const [isOpen, setIsOpen] = useState(false);
+const quickNavPages: Array<{ id: AppPage; label: string }> = [
+  { id: "dashboard", label: "Dashboard" },
+  { id: "subscription", label: "Nova Subscricao (8 passos)" },
+  { id: "documents", label: "Documentos" },
+  { id: "profile", label: "Perfil" },
+  { id: "support", label: "Suporte" },
+  { id: "confirmation", label: "Confirmacao" },
+  { id: "waiting", label: "Pagina de espera" },
+  { id: "404", label: "Erro 404" },
+  { id: "500", label: "Erro 500" },
+];
 
-  const pages = [
-    { id: "dashboard", label: "Dashboard" },
-    { id: "subscription", label: "Nova Subscrição (8 steps)" },
-    { id: "documents", label: "Documentos" },
-    { id: "profile", label: "Perfil" },
-    { id: "support", label: "Suporte" },
-    { id: "confirmation", label: "Confirmação" },
-    { id: "waiting", label: "Página de Espera" },
-    { id: "404", label: "Erro 404" },
-    { id: "500", label: "Erro 500" },
-  ];
+export function QuickNav({ onNavigate, currentPage }: QuickNavProps) {
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="fixed bottom-4 right-4 z-50">
-      {/* Toggle Button */}
       <Button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setIsOpen((prev) => !prev)}
         className="rounded-full w-14 h-14 shadow-lg bg-[#154a84] hover:bg-[#0f3c6e]"
       >
         {isOpen ? (
@@ -43,14 +40,13 @@ export function QuickNav({
         )}
       </Button>
 
-      {/* Menu */}
       {isOpen && (
         <div className="absolute bottom-16 right-0 bg-white rounded-xl shadow-2xl border border-[#e5eaf2] p-4 w-64">
           <p className="text-xs text-[#64748b] mb-3 pb-2 border-b border-[#e5eaf2]">
-            Navegação Rápida (Demo)
+            Navegacao rapida (demo)
           </p>
           <div className="space-y-1 max-h-96 overflow-y-auto">
-            {pages.map((page) => {
+            {quickNavPages.map((page) => {
               const isActive = currentPage === page.id;
               return (
                 <button
@@ -59,15 +55,11 @@ export function QuickNav({
                     onNavigate(page.id);
                     setIsOpen(false);
                   }}
-                  className={`
-                    w-full text-left px-3 py-2 text-sm rounded-lg transition-colors
-                    flex items-center justify-between
-                    ${
-                      isActive
-                        ? "bg-blue-50 text-[#154a84]"
-                        : "text-[#0f172a] hover:bg-[#f0f4f8]"
-                    }
-                  `}
+                  className={`w-full text-left px-3 py-2 text-sm rounded-lg transition-colors flex items-center justify-between ${
+                    isActive
+                      ? "bg-blue-50 text-[#154a84]"
+                      : "text-[#0f172a] hover:bg-[#f0f4f8]"
+                  }`}
                 >
                   <span>{page.label}</span>
                   {isActive && (

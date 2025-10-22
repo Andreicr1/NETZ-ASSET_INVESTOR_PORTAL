@@ -277,7 +277,6 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
   const [subscriptionId, setSubscriptionId] = useState<string | null>(null);
   const [signatureRequestId, setSignatureRequestId] = useState<string | null>(null);
   const [signatureId, setSignatureId] = useState<string | null>(null);
-  const [signatureClientIdUsed, setSignatureClientIdUsed] = useState<string | null>(null);
   const [signatureStatus, setSignatureStatus] = useState<"idle" | "pending" | "completed" | "error">("idle");
   const [signatureError, setSignatureError] = useState<string | null>(null);
   const [signatureProcessing, setSignatureProcessing] = useState(false);
@@ -643,7 +642,6 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
 
     setSignatureRequestId(signatureResponse.signatureRequestId);
     setSignatureId(signatureResponse.signatureId);
-    setSignatureClientIdUsed(clientIdEnv || null);
 
     await openDropboxSignOverlay(signatureResponse.signatureId, {
       clientId: clientIdEnv,
@@ -1832,7 +1830,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             <ul className="space-y-2 text-sm text-[#475569]">
               <li>Geramos os documentos com os dados preenchidos.</li>
               <li>A assinatura e aberta pela Dropbox Sign no proprio navegador.</li>
-              <li>Apos concluir, o status muda para "Assinatura concluida".</li>
+              <li>Apos concluir, o status muda para Assinatura concluida.</li>
             </ul>
           </div>
           <span
@@ -2063,3 +2061,4 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
     </div>
   );
 }
+

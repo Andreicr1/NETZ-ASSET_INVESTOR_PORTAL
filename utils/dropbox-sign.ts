@@ -1,4 +1,4 @@
-import { makeServerRequest } from "./supabase/client";
+import { makeServerRequest } from "./api/client";
 import type {
   CreateSignatureRequest,
   CreateSignatureResponse,
@@ -324,10 +324,7 @@ export function cleanupHelloSignSDK(): void {
     if (script.parentNode) {
       script.parentNode.removeChild(script);
     }
-  });
-
-  // @ts-ignore
-  delete window.HelloSign;
+  });  delete (window as any).HelloSign;
 }
 
 /**
@@ -507,3 +504,6 @@ export async function openHelloSignUrl(url: string, options: {
     },
   });
 }
+
+
+

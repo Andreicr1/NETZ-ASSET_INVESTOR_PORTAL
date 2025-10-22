@@ -4,9 +4,10 @@ import {
   ExclamationTriangleIcon,
 } from "@heroicons/react/24/outline";
 import { Button } from "../ui/button";
+import type { AppPage } from "../../hooks/use-app-flow";
 
 interface Error500Props {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: AppPage) => void;
 }
 
 export function Error500({ onNavigate }: Error500Props) {
