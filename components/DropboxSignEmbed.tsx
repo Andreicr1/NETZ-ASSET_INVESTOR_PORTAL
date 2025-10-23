@@ -69,7 +69,7 @@ export function DropboxSignEmbed({
     try {
       const clientId = import.meta.env.VITE_DROPBOX_SIGN_CLIENT_ID || "";
       if (!clientId) {
-        throw new Error("Dropbox Sign client_id nao configurado");
+        throw new Error("Dropbox Sign client_id não configurado");
       }
 
       const helloSignLib = await loadHelloSignScript();
@@ -150,7 +150,7 @@ export function DropboxSignEmbed({
         <div className="flex items-center gap-3">
           <CheckCircleIcon className="w-5 h-5 text-[#154a84]" />
           <p className="text-sm text-[#0f3c6e] font-semibold">
-            Assinatura eletronica digital � revise o documento e adicione sua assinatura.
+            Assinatura eletrônica digital â€“ revise o documento e adicione sua assinatura.
           </p>
         </div>
       </div>

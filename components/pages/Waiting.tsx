@@ -1,4 +1,4 @@
-import {
+﻿import {
   ClockIcon,
   ArrowPathIcon,
 } from "@heroicons/react/24/outline";
@@ -12,15 +12,15 @@ interface WaitingProps {
 
 export function Waiting({ onNavigate }: WaitingProps) {
   const steps = [
-    { label: "Subscrição recebida", completed: true },
-    { label: "Documentos em análise", completed: true },
+    { label: "SubscriÃ§Ã£o recebida", completed: true },
+    { label: "Documentos em anÃ¡lise", completed: true },
     {
-      label: "Verificação de compliance",
+      label: "VerificaÃ§Ã£o de compliance",
       completed: false,
       current: true,
     },
-    { label: "Aprovação final", completed: false },
-    { label: "Confirmação de pagamento", completed: false },
+    { label: "AprovaÃ§Ã£o final", completed: false },
+    { label: "ConfirmaÃ§Ã£o de pagamento", completed: false },
   ];
 
   return (
@@ -34,13 +34,13 @@ export function Waiting({ onNavigate }: WaitingProps) {
 
           {/* Title */}
           <h1 className="mb-4 text-center">
-            Subscrição em Análise
+            SubscriÃ§Ã£o em AnÃ¡lise
           </h1>
 
           {/* Message */}
           <p className="text-[#64748b] mb-8 text-center max-w-md mx-auto">
-            Sua solicitação de subscrição está sendo processada.
-            Estamos analisando seus documentos e informações.
+            Sua solicitaÃ§Ã£o de subscriÃ§Ã£o estÃ¡ sendo processada.
+            Estamos analisando seus documentos e informaÃ§Ãµes.
           </p>
 
           {/* Progress Steps */}
@@ -81,7 +81,7 @@ export function Waiting({ onNavigate }: WaitingProps) {
                   </div>
                   {step.completed && (
                     <span className="text-xs text-[#16a34a]">
-                      Concluído
+                      ConcluÃ­do
                     </span>
                   )}
                   {step.current && (
@@ -121,22 +121,22 @@ export function Waiting({ onNavigate }: WaitingProps) {
             </h3>
             <ul className="space-y-2 text-sm text-[#154a84]">
               <li className="flex items-start gap-2">
-                <span>•</span>
+                <span>â€¢</span>
                 <span>
                   Verifique se todos os documentos foram
                   enviados corretamente
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span>•</span>
+                <span>â€¢</span>
                 <span>
-                  Fique atento ao seu email para atualizações
+                  Fique atento ao seu email para atualizaÃ§Ãµes
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span>•</span>
+                <span>â€¢</span>
                 <span>
-                  Entre em contato conosco se tiver dúvidas
+                  Entre em contato conosco se tiver dÃºvidas
                 </span>
               </li>
             </ul>
@@ -162,7 +162,7 @@ export function Waiting({ onNavigate }: WaitingProps) {
           {/* Notification */}
           <div className="mt-6 pt-6 border-t border-[#e5eaf2] text-center">
             <p className="text-sm text-[#64748b]">
-              Você receberá um email assim que sua subscrição
+              VocÃª receberÃ¡ um email assim que sua subscriÃ§Ã£o
               for processada
             </p>
           </div>
@@ -171,3 +171,4 @@ export function Waiting({ onNavigate }: WaitingProps) {
     </div>
   );
 }
+

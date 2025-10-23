@@ -23,10 +23,7 @@ export function InvestorTypeSelection({
           <h1 className="text-3xl md:text-4xl text-[#0f3c6e] mb-3">
             Netz Private Credit Fund
           </h1>
-          <p className="text-lg text-[#64748b] max-w-2xl mx-auto">
-            Para iniciar sua subscrição,selecione o tipo de
-            investidor:
-          </p>
+          <p className="text-lg text-[#64748b] max-w-2xl mx-auto">Selecione o tipo de investidor para iniciar a subscrição.</p>
         </div>
 
         {/* Investor Type Cards */}
@@ -47,10 +44,7 @@ export function InvestorTypeSelection({
                 <h2 className="text-2xl text-[#0f3c6e] mb-2">
                   Pessoa Física
                 </h2>
-                <p className="text-[#64748b]">
-                  Subscrição individual para investidores pessoa
-                  física
-                </p>
+                <p className="text-[#64748b]">Subscrição individual para investidores pessoa física.</p>
               </div>
 
               {/* Features */}
@@ -86,7 +80,7 @@ export function InvestorTypeSelection({
               {/* CTA */}
               <div className="pt-4">
                 <div className="flex items-center gap-2 text-[#154a84] group-hover:gap-3 transition-all">
-                  <span>Iniciar Subscrição</span>
+                  <span>Iniciar subscrição</span>
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -162,7 +156,7 @@ export function InvestorTypeSelection({
               {/* CTA */}
               <div className="pt-4">
                 <div className="flex items-center gap-2 text-[#154a84] group-hover:gap-3 transition-all">
-                  <span>Iniciar Subscrição</span>
+                  <span>Iniciar subscrição</span>
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -201,18 +195,14 @@ export function InvestorTypeSelection({
               </svg>
             </div>
             <div className="flex-1">
-              <h3 className="text-[#0f3c6e] mb-2">
-                Informações Importantes
-              </h3>
+              <h3 className="text-[#0f3c6e] mb-2">Informações importantes</h3>
               <ul className="space-y-2 text-sm text-[#64748b]">
                 <li className="flex items-start gap-2">
                   <span className="text-[#154a84] mt-1.5 flex-shrink-0">
                     •
                   </span>
                   <span>
-                    O processo de subscrição é dividido em 7
-                    etapas e leva aproximadamente 15-20 minutos
-                    para completar.
+                    O processo leva cerca de 15–20 minutos.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -220,8 +210,7 @@ export function InvestorTypeSelection({
                     •
                   </span>
                   <span>
-                    Você pode salvar seu progresso a qualquer
-                    momento e continuar mais tarde.
+                    Você pode salvar e retomar quando quiser.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -229,9 +218,7 @@ export function InvestorTypeSelection({
                     •
                   </span>
                   <span>
-                    Após enviar sua subscrição, o processo de
-                    análise e compliance normalmente leva de 2 a
-                    3 semanas.
+                    Após o envio, a análise de compliance pode levar de 2 a 3 semanas.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -239,8 +226,7 @@ export function InvestorTypeSelection({
                     •
                   </span>
                   <span>
-                    Tenha em mãos todos os documentos
-                    necessários antes de iniciar o processo.
+                    Tenha os documentos necessários em mãos antes de iniciar.
                   </span>
                 </li>
               </ul>
@@ -250,15 +236,12 @@ export function InvestorTypeSelection({
 
         {/* Support */}
         <div className="text-center mt-8">
-          <p className="text-sm text-[#64748b]">
-            Dúvidas sobre qual opção escolher?{" "}
-            <a
+          <p className="text-sm text-[#64748b]">Dúvidas sobre qual opção escolher? <a
               href="mailto:contato@netzasset.com"
               className="text-[#154a84] hover:underline"
             >
               Fale com nossa equipe
-            </a>
-          </p>
+            </a></p>
         </div>
       </div>
     </div>

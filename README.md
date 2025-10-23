@@ -1,4 +1,4 @@
-# Investor Portal
+Ôªø# Investor Portal
 
 Modern React + TypeScript application for investor onboarding, subscription flows, and document management. The frontend runs on Vite and communicates with an AWS-native backend (API Gateway HTTP API + Lambda). Storage relies on S3 for files and DynamoDB for structured data, with Cognito providing authentication.
 
@@ -40,8 +40,8 @@ The helper `utils/aws/init.ts` reads environment variables and wires the API cli
 
 `backend/handler.ts` wires the Lambda entry point to `backend/routes.ts`, which still provides all business endpoints. Key routes:
 
-- `GET /healthz`, `/health`, `/version` ñ diagnostics
-- `POST /s3/presign` ñ presigned PUT/GET URLs for S3
+- `GET /healthz`, `/health`, `/version` ? diagnostics
+- `POST /s3/presign` ? presigned PUT/GET URLs for S3
 - Subscription flow (`/subscriptions`, `/users/:id/subscriptions`, snapshots)
 - Dropbox Sign helpers (`/signatures/...`, `/webhooks/dropbox-sign`)
 - Support tickets (`/support/tickets`, `/users/:id/tickets`)
@@ -62,10 +62,10 @@ The helper `utils/aws/init.ts` reads environment variables and wires the API cli
 
 Only the active tooling remains:
 
-- `npm run lint` ñ ESLint (flat config)
-- `npm run build` ñ TypeScript check + Vite build
-- `npm run inspect:templates` ñ inspect PDF form fields
-- `npm run inspect:values` ñ inspect filled PDF values
+- `npm run lint` ? ESLint (flat config)
+- `npm run build` ? TypeScript check + Vite build
+- `npm run inspect:templates` ? inspect PDF form fields
+- `npm run inspect:values` ? inspect filled PDF values
 
 Legacy Supabase upload scripts were deleted to avoid confusion.
 
@@ -85,3 +85,10 @@ Legacy Supabase upload scripts were deleted to avoid confusion.
 ---
 
 Need help? Check `GUIDELINES.md` for UI conventions or ping the team.
+
+
+## Templates (S3)
+
+- Os PDFs e JSON de mapping vivem no bucket configurado em `TEMPLATES_BUCKET`. Execute `node scripts/templates-sync.mjs` com `AWS_REGION`, `TEMPLATES_BUCKET` e, opcionalmente, `TEMPLATES_SOURCE_DIR` (padr√£o `templates-source/`) para publicar arquivos a partir de uma pasta local.
+- O endpoint `GET /templates/manifest` deve referenciar `templates/_manifest.json` e listar `templateKey`, `fieldsKey`, `downloadFileName`, `dropboxTemplateId` e `dropboxSignerRole`.
+- O frontend consome esse manifesto ao carregar e usa `POST /subscriptions/:id/fill` para gerar o pacote preenchido diretamente no bucket de subscriptions.

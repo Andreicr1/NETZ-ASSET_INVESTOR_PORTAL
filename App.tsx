@@ -15,6 +15,7 @@ import { InvestorTypeSelection } from "./components/pages/InvestorTypeSelection"
 import { SubscriptionStatus } from "./components/pages/SubscriptionStatus";
 import { SignatureExample } from "./components/pages/SignatureExample";
 import { useAppFlow } from "./hooks/use-app-flow";
+import { SignedOut } from "./components/pages/SignedOut";
 
 export default function App() {
   const {
@@ -33,6 +34,10 @@ export default function App() {
   } = useAppFlow();
 
   if (!isAuthenticated || currentPage === "loading" || isBusy) {
+    const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
+    if (pathname === "/signed-out") {
+      return <SignedOut />;
+    }
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center space-y-4">

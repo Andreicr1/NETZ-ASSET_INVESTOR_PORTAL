@@ -80,7 +80,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
     <div className="space-y-8">
       <div className="bg-white border border-[#E5E9EF] rounded-xl shadow-sm px-8 py-6">
         <h1 className="mb-2">Netz Private Credit Fund</h1>
-        <p>Gerencie suas subscricoes e acompanhe seus investimentos.</p>
+        <p>Gerencie suas subscrições e acompanhe seus investimentos.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -88,14 +88,14 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           title="Investimento total"
           value={`$${totalInvested.toLocaleString("en-US")}`}
           icon={CurrencyDollarIcon}
-          subtitle="Atualizado neste mes"
+          subtitle="Atualizado neste mês"
         />
         <InfoCard
           title="Rentabilidade anual"
           value="+12.5%"
           icon={ArrowTrendingUpIcon}
           variant="success"
-          subtitle="Ultimos 12 meses"
+          subtitle="Últimos 12 meses"
         />
         <InfoCard
           title="Cotas ativas"
@@ -112,11 +112,11 @@ export function Dashboard({ onNavigate }: DashboardProps) {
       </div>
 
       <div>
-        <h2 className="mb-4">Acoes rapidas</h2>
+        <h2 className="mb-4">Ações rápidas</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <ActionCard
-            title="Nova subscricao"
-            description="Solicite uma nova subscricao no fundo"
+            title="Nova subscrição"
+            description="Solicite uma nova subscrição no fundo"
             icon={PlusCircleIcon}
             onClick={() => onNavigate("subscription")}
             variant="primary"
@@ -154,7 +154,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                   <th className="text-left px-6 py-4 uppercase tracking-wide">Documento</th>
                   <th className="text-left px-6 py-4 uppercase tracking-wide">Data</th>
                   <th className="text-left px-6 py-4 uppercase tracking-wide">Status</th>
-                  <th className="text-right px-6 py-4 uppercase tracking-wide">Acoes</th>
+                  <th className="text-right px-6 py-4 uppercase tracking-wide">Ações</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EDF1F5]">

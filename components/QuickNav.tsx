@@ -14,11 +14,11 @@ interface QuickNavProps {
 
 const quickNavPages: Array<{ id: AppPage; label: string }> = [
   { id: "dashboard", label: "Dashboard" },
-  { id: "subscription", label: "Nova Subscricao (8 passos)" },
+  { id: "subscription", label: "Nova Subscrição (8 passos)" },
   { id: "documents", label: "Documentos" },
   { id: "profile", label: "Perfil" },
   { id: "support", label: "Suporte" },
-  { id: "confirmation", label: "Confirmacao" },
+  { id: "confirmation", label: "Confirmação" },
   { id: "waiting", label: "Pagina de espera" },
   { id: "404", label: "Erro 404" },
   { id: "500", label: "Erro 500" },

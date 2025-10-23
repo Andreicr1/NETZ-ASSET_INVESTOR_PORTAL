@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { makeServerRequest } from "../utils/api/client";
-import { signOut } from "../utils/aws/cognito";
+import { useAuth } from "react-oidc-context";
 import { useAuthUser } from "../utils/use-auth-user";
 
 export type UserStatus = "new" | "draft" | "pending" | "approved" | "rejected";
@@ -40,6 +40,7 @@ const initialState: UseAppFlowState = {
 
 export function useAppFlow() {
   const { userId, email, loading: authLoading } = useAuthUser();
+  const auth = useAuth();
   const [state, setState] = useState<UseAppFlowState>(initialState);
 
   const setPartialState = useCallback(
@@ -134,11 +135,17 @@ export function useAppFlow() {
 
   const logout = useCallback(async () => {
     try {
-      await signOut();
-    } finally {
+      // Clear local OIDC user to avoid stale state
+      try { await auth.removeUser(); } catch {}
+      // Redirect to Cognito Hosted UI logout (clears IdP session)
+      const origin = (typeof window !== 'undefined' && window.location.origin) ? window.location.origin : ''
+      const fallbackPostLogout = origin ? `${origin}/signed-out` : undefined
+      await auth.signoutRedirect({ post_logout_redirect_uri: fallbackPostLogout } as any);
+    } catch {
+      // As a fallback, just reset local state
       setState(initialState);
     }
-  }, []);
+  }, [auth]);
 
   const value = useMemo(
     () => ({

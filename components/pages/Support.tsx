@@ -104,8 +104,7 @@ export function Support() {
       <div>
         <h1 className="mb-2">Suporte</h1>
         <p className="text-[#64748b]">
-          Estamos aqui para ajudar. Entre em contato conosco ou
-          consulte as perguntas frequentes.
+          Entre em contato com a equipe ou consulte as perguntas frequentes.
         </p>
       </div>
 

@@ -103,9 +103,9 @@ export function SignatureExample() {
     <div className="space-y-8">
       {/* Header */}
       <div className="bg-white border border-[#E5E9EF] rounded-xl shadow-sm px-8 py-6">
-        <h1 className="mb-2">Assinatura Eletrônica Digital</h1>
+        <h1 className="mb-2">Assinatura eletrônica</h1>
         <p>
-          Integração com DropboxSign para assinaturas embarcadas no portal.
+          Exemplo de assinatura embarcada com Dropbox Sign.
         </p>
       </div>
 
@@ -116,7 +116,7 @@ export function SignatureExample() {
             <DocumentTextIcon className="w-6 h-6 text-[#154a84]" />
           </div>
           <div>
-            <h2>Status da Assinatura</h2>
+            <h2>Status da assinatura</h2>
             <p className="text-sm text-[#64748b]">
               Documento de Subscrição do Netz Private Credit Fund
             </p>
@@ -184,7 +184,7 @@ export function SignatureExample() {
               className="h-11 px-6 rounded-lg bg-white border border-[#154a84] text-[#154a84] hover:bg-blue-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-sm hover:shadow flex items-center gap-2"
             >
               <DocumentTextIcon className="w-5 h-5" />
-              {loading ? "Baixando..." : "Download Documento Assinado"}
+              {loading ? "Baixando..." : "Baixar documento assinado"}
             </button>
           )}
         </div>
@@ -192,30 +192,30 @@ export function SignatureExample() {
 
       {/* Info Card */}
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
-        <h3 className="text-[#0f3c6e] mb-3">Como Funciona</h3>
+        <h3 className="text-[#0f3c6e] mb-3">Fluxo</h3>
         <ul className="space-y-2 text-sm text-[#0f3c6e]">
           <li className="flex items-start gap-2">
             <CheckCircleIcon className="w-5 h-5 flex-shrink-0 mt-0.5" />
             <span>
-              <strong>1. Criar Solicitação:</strong> O sistema envia o documento para a DropboxSign
+              <strong>1. Solicitação:</strong> geramos o pedido de assinatura com o documento preenchido.
             </span>
           </li>
           <li className="flex items-start gap-2">
             <CheckCircleIcon className="w-5 h-5 flex-shrink-0 mt-0.5" />
             <span>
-              <strong>2. Assinar Embarcado:</strong> O investidor assina diretamente no portal, sem sair da página
+              <strong>2. Assinatura:</strong> o investidor assina no próprio navegador (embed).
             </span>
           </li>
           <li className="flex items-start gap-2">
             <CheckCircleIcon className="w-5 h-5 flex-shrink-0 mt-0.5" />
             <span>
-              <strong>3. Download:</strong> Após assinado, o documento é armazenado e disponibilizado para download
+              <strong>3. Conclusão:</strong> o PDF final é arquivado e disponibilizado para download.
             </span>
           </li>
           <li className="flex items-start gap-2">
             <CheckCircleIcon className="w-5 h-5 flex-shrink-0 mt-0.5" />
             <span>
-              <strong>4. Validade Legal:</strong> Assinaturas eletrônicas têm total validade jurídica no Brasil
+              <strong>4. Validade:</strong> assinaturas eletrônicas possuem validade jurídica conforme legislação aplicável.
             </span>
           </li>
         </ul>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpTrayIcon,
   BuildingOfficeIcon,
@@ -34,6 +34,11 @@ import {
   buildCompanyTemplatePrefill,
   buildIndividualTemplatePrefill,
 } from "../../utils/templates/prefill";
+import {
+  fetchTemplatesManifest,
+  requestFill,
+  TemplatesManifest,
+} from "../../utils/templates/api";
 
 type InvestorType = "individual" | "company" | null;
 
@@ -150,7 +155,7 @@ const COUNTRIES = [
   { code: "JP", name: "Japao" },
   { code: "LU", name: "Luxemburgo" },
   { code: "MX", name: "Mexico" },
-  { code: "NL", name: "Paises Baixos" },
+  { code: "NL", name: "Países Baixos" },
   { code: "PE", name: "Peru" },
   { code: "PT", name: "Portugal" },
   { code: "GB", name: "Reino Unido" },
@@ -240,7 +245,7 @@ const badgeByStatus = (status: string) => {
   switch (status) {
     case "completed":
       return {
-        label: "Assinatura concluida",
+        label: "Assinatura concluída",
         className: "bg-green-100 text-green-700 border-green-200",
       };
     case "pending":
@@ -255,7 +260,7 @@ const badgeByStatus = (status: string) => {
       };
     default:
       return {
-        label: "Assinatura nao iniciada",
+        label: "Assinatura não iniciada",
         className: "bg-gray-100 text-gray-700 border-gray-200",
       };
   }
@@ -283,6 +288,9 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
   const [generatedDocument, setGeneratedDocument] = useState<{ url: string; fileName: string } | null>(null);
   const [taxResidencyCountryToAdd, setTaxResidencyCountryToAdd] = useState<string>("Brasil");
   const [submitting, setSubmitting] = useState(false);
+  const [templatesManifest, setTemplatesManifest] = useState<TemplatesManifest | null>(null);
+  const [templatesError, setTemplatesError] = useState<string | null>(null);
+  const [templatesLoading, setTemplatesLoading] = useState(false);
 
   const signatureInfo = useMemo(() => badgeByStatus(signatureStatus), [signatureStatus]);
 
@@ -348,7 +356,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         }
         setFormData(restored);
       } catch (err) {
-        console.warn("Falha ao restaurar subscricao:", err);
+        console.warn("Falha ao restaurar Subscrição:", err);
       }
     };
 
@@ -356,16 +364,54 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const loadManifest = async () => {
+      setTemplatesLoading(true);
+      try {
+        const manifest = await fetchTemplatesManifest();
+        if (!cancelled) {
+          setTemplatesManifest(manifest);
+          setTemplatesError(null);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.warn("Falha ao carregar manifest de templates:", error);
+          setTemplatesError(
+            error instanceof Error ? error.message : "Não foi possivel carregar templates."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setTemplatesLoading(false);
+        }
+      }
+    };
+
+    loadManifest();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const activeTemplate = useMemo(() => {
+    const entries = templatesManifest?.templates;
+    if (!Array.isArray(entries) || entries.length === 0) return null;
+    const desiredKind = (investorType === "company" ? "company" : "individual").toLowerCase();
+    const candidates = entries.filter((tpl) => (tpl.kind || "individual").toLowerCase() === desiredKind);
+    return (candidates[0] ?? entries[0]) || null;
+  }, [templatesManifest, investorType]);
+
   const steps = useMemo<WizardStep[]>(() => {
     if (investorType === "individual") {
       return [
         { number: 0, title: "Tipo", description: "Selecao do investidor" },
         { number: 1, title: "Dados basicos", description: "Dados pessoais e endereco" },
         { number: 2, title: "Compliance", description: "PEP, FATCA e recursos" },
-        { number: 3, title: "Subscricao", description: "Valor e dados bancarios" },
+        { number: 3, title: "Subscrição", description: "Valor e dados bancários" },
         { number: 4, title: "Documentos", description: "Envio de comprovantes" },
-        { number: 5, title: "Revisao", description: "Conferir informacoes" },
-        { number: 6, title: "Assinatura", description: "Assinatura eletronica" },
+        { number: 5, title: "Revisão", description: "Conferir informações" },
+        { number: 6, title: "Assinatura", description: "Assinatura eletrônica" },
       ];
     }
     if (investorType === "company") {
@@ -373,10 +419,10 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         { number: 0, title: "Tipo", description: "Selecao do investidor" },
         { number: 1, title: "Dados da empresa", description: "Empresa e endereco" },
         { number: 2, title: "Compliance", description: "PEP, FATCA e recursos" },
-        { number: 3, title: "Subscricao", description: "Valor e dados bancarios" },
+        { number: 3, title: "Subscrição", description: "Valor e dados bancários" },
         { number: 4, title: "Documentos", description: "Envio de comprovantes" },
-        { number: 5, title: "Revisao", description: "Conferir informacoes" },
-        { number: 6, title: "Assinatura", description: "Assinatura eletronica" },
+        { number: 5, title: "Revisão", description: "Conferir informações" },
+        { number: 6, title: "Assinatura", description: "Assinatura eletrônica" },
       ];
     }
     return [{ number: 0, title: "Tipo", description: "Selecione o investidor" }];
@@ -396,7 +442,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
     signerName || formData.legalRepresentativeName || formData.fullName || formData.companyName || "";
 
   const persistSubscription = async (status: string, overrides: Record<string, any> = {}) => {
-    if (!userId) throw new Error("Usuario nao autenticado");
+    if (!userId) throw new Error("Usuário não autenticado");
 
     const payload = {
       investorType,
@@ -425,32 +471,41 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
 
   const generateAndUploadPack = async (targetId: string) => {
     if (!userId) {
-      throw new Error("Usuario nao autenticado");
+      throw new Error("Usuário não autenticado");
     }
 
-    const payload = {
-      investorType: investorType === "company" ? "company" : "individual",
-      formData: { ...formData },
-      signers: [
-        {
-          name: resolveSignerName(),
-          date: new Date().toISOString(),
-        },
-      ],
-    };
+    const template = activeTemplate;
+    if (!template?.key) {
+      throw new Error("Template não configurado para este tipo de investidor.");
+    }
 
-    const response = await makeServerRequest("/generate-and-upload", "POST", {
-      userId,
+    const baseFileName = template.downloadFileName || `subscription_${targetId}.pdf`;
+    const finalFileName = baseFileName.includes("{subscriptionId}")
+      ? baseFileName.replace(/\{subscriptionId\}/gi, targetId)
+      : baseFileName;
+
+    const fillResponse = await requestFill({
       subscriptionId: targetId,
-      payload,
+      templateKey: template.key,
+      fileName: finalFileName,
+      fieldsKey: template.fieldsKey,
+      payload: {
+        investorType: investorType === "company" ? "company" : "individual",
+        formData,
+        signerName: resolveSignerName(),
+      },
     });
 
-    if (response?.document?.signedUrl) {
-      setGeneratedDocument({
-        url: response.document.signedUrl,
-        fileName: response.document.fileName,
-      });
+    if (!fillResponse?.signedUrl) {
+      throw new Error("Falha ao gerar documento de assinatura.");
     }
+
+    const documentInfo = {
+      url: fillResponse.signedUrl,
+      signedUrl: fillResponse.signedUrl,
+      fileName: finalFileName,
+    };
+    setGeneratedDocument({ url: documentInfo.url, fileName: documentInfo.fileName });
 
     if (Array.isArray(formData.uploadedFiles) && formData.uploadedFiles.length) {
       const { uploadViaAwsS3 } = await import("../../utils/upload");
@@ -467,7 +522,10 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
       }
     }
 
-    return response;
+    return {
+      document: documentInfo,
+      s3Key: fillResponse.s3Key,
+    };
   };
 
   const handleNext = () => {
@@ -575,7 +633,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
       alert("Progresso salvo com sucesso.");
     } catch (error) {
       console.error("Erro ao salvar progresso:", error);
-      alert("Nao foi possivel salvar o progresso no momento.");
+      alert("Não foi possivel salvar o progresso no momento.");
     } finally {
       setSubmitting(false);
     }
@@ -607,12 +665,21 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
 
   const startSignatureRequest = async (targetId: string, documentUrl: string) => {
     const clientIdEnv = import.meta.env.VITE_DROPBOX_SIGN_CLIENT_ID as string | undefined;
-    const templateId =
+    const template = activeTemplate;
+    const manifestTemplateId = template?.dropboxTemplateId;
+    const envTemplateId =
       investorType === "company"
         ? (import.meta as any).env?.VITE_DROPBOX_SIGN_TEMPLATE_ID_COMPANY
         : (import.meta as any).env?.VITE_DROPBOX_SIGN_TEMPLATE_ID_INDIVIDUAL;
-    const signerRole = (import.meta as any).env?.VITE_DROPBOX_SIGN_TEMPLATE_SIGNER_ROLE || "Signer";
+    const templateId = manifestTemplateId || envTemplateId;
+    const signerRole =
+      template?.dropboxSignerRole ||
+      (import.meta as any).env?.VITE_DROPBOX_SIGN_TEMPLATE_SIGNER_ROLE ||
+      "Signer";
     const signerDisplayName = resolveSignerName();
+    const documentTitle = template?.displayName
+      ? `${template.displayName} - ${targetId}`
+      : `Contrato de Subscrição - ${targetId}`;
 
     const prefill =
       investorType === "company"
@@ -625,8 +692,8 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           signerEmail: formData.email,
           signerName: signerDisplayName,
           signerRole,
-          title: `Contrato de Subscricao - ${targetId}`,
-          subject: "Assinatura do contrato de subscricao",
+          title: documentTitle,
+          subject: "Assinatura do contrato de Subscrição",
           clientId: clientIdEnv || undefined,
           customFields: prefill.customFields,
         })
@@ -634,7 +701,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           subscriptionId: targetId,
           signerEmail: formData.email,
           signerName: signerDisplayName,
-          documentTitle: `Contrato de Subscricao - ${targetId}`,
+          documentTitle,
           documentUrl,
           clientId: clientIdEnv || undefined,
           investorType: investorType === "company" ? "company" : "individual",
@@ -671,6 +738,18 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
       alert("Informe o nome do signatario.");
       return;
     }
+    if (templatesLoading) {
+      alert("Aguarde o carregamento dos templates antes de iniciar a assinatura.");
+      return;
+    }
+    if (!activeTemplate?.key) {
+      alert(
+        templatesError
+          ? `Templates indisponiveis: ${templatesError}`
+          : "Nenhum template configurado para este tipo de investidor."
+      );
+      return;
+    }
 
     try {
       setSignatureProcessing(true);
@@ -682,21 +761,21 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         subscriptionId;
 
       if (!targetId) {
-        throw new Error("Nao foi possivel registrar a subscricao.");
+        throw new Error("Não foi possivel registrar a Subscrição.");
       }
 
       const generationResponse = await generateAndUploadPack(targetId);
       const documentUrl = generationResponse?.document?.signedUrl || generatedDocument?.url;
 
       if (!documentUrl) {
-        throw new Error("Documento de assinatura nao disponivel.");
+        throw new Error("Documento de assinatura não disponivel.");
       }
 
       await startSignatureRequest(targetId, documentUrl);
     } catch (error: any) {
       console.error("Erro ao iniciar assinatura:", error);
       setSignatureStatus("error");
-      setSignatureError(error?.message || "Nao foi possivel iniciar a assinatura.");
+      setSignatureError(error?.message || "Não foi possivel iniciar a assinatura.");
     } finally {
       setSignatureProcessing(false);
     }
@@ -708,11 +787,11 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
       return;
     }
     if (signatureStatus !== "completed") {
-      alert("Conclua a assinatura eletronica antes de finalizar.");
+      alert("Conclua a assinatura eletrônica antes de finalizar.");
       return;
     }
     if (!signatureRequestId || !signatureId) {
-      alert("Nenhuma assinatura vinculada a esta subscricao.");
+      alert("Nenhuma assinatura vinculada a esta Subscrição.");
       return;
     }
 
@@ -724,8 +803,8 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
       });
       onComplete();
     } catch (error) {
-      console.error("Erro ao finalizar subscricao:", error);
-      alert("Nao foi possivel finalizar a subscricao.");
+      console.error("Erro ao finalizar Subscrição:", error);
+      alert("Não foi possivel finalizar a Subscrição.");
     } finally {
       setSubmitting(false);
     }
@@ -748,7 +827,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           <div className="flex flex-col items-center gap-4">
             <UserIcon className="w-12 h-12 text-[#154a84]" strokeWidth={1.5} />
             <div className="space-y-1 text-center">
-              <h3 className="text-lg text-[#0f3c6e] font-semibold">Pessoa fisica</h3>
+              <h3 className="text-lg text-[#0f3c6e] font-semibold">Pessoa física</h3>
               <p className="text-sm text-[#475569]">Investidores individuais</p>
             </div>
           </div>
@@ -763,7 +842,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           <div className="flex flex-col items-center gap-4">
             <BuildingOfficeIcon className="w-12 h-12 text-[#154a84]" strokeWidth={1.5} />
             <div className="space-y-1 text-center">
-              <h3 className="text-lg text-[#0f3c6e] font-semibold">Pessoa juridica</h3>
+              <h3 className="text-lg text-[#0f3c6e] font-semibold">Pessoa jurídica</h3>
               <p className="text-sm text-[#475569]">Empresas e entidades</p>
             </div>
           </div>
@@ -781,7 +860,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           </div>
           <div>
             <h3 className="text-lg text-[#0f3c6e] font-semibold">Dados pessoais</h3>
-            <p className="text-sm text-[#64748b]">Informacoes basicas do investidor</p>
+            <p className="text-sm text-[#64748b]">Informações básicas do investidor</p>
           </div>
         </div>
 
@@ -821,7 +900,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="countryOfBirth">Pais de nascimento</Label>
+            <Label htmlFor="countryOfBirth">País de nascimento</Label>
             <Input
               id="countryOfBirth"
               value={formData.countryOfBirth}
@@ -900,7 +979,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="country-individual">Pais</Label>
+            <Label htmlFor="country-individual">País</Label>
             <select
               id="country-individual"
               value={formData.country}
@@ -951,7 +1030,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         </div>
 
         <div className="space-y-4">
-          <Label>Voce ou alguem proximo eh PEP?</Label>
+          <Label>Você ou alguém próximo é PEP?</Label>
           <RadioGroup
             value={formData.isPEP}
             onValueChange={(value) => updateForm("isPEP", value as "yes" | "no")}
@@ -959,7 +1038,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="no" id="pep-no" />
               <Label htmlFor="pep-no" className="cursor-pointer">
-                Nao
+                Não
               </Label>
             </div>
             <div className="flex items-center space-x-2">
@@ -974,7 +1053,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         {formData.isPEP === "yes" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-blue-50 rounded-lg">
             <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="pepDetails">Detalhes da funcao PEP</Label>
+              <Label htmlFor="pepDetails">Detalhes da função PEP</Label>
               <Textarea
                 id="pepDetails"
                 rows={3}
@@ -991,7 +1070,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="pepCountry">Pais</Label>
+              <Label htmlFor="pepCountry">País</Label>
               <Input
                 id="pepCountry"
                 value={formData.pepCountry}
@@ -1003,8 +1082,8 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
 
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
           <p className="text-sm text-amber-900">
-            <strong>Importante:</strong> PEP inclui pessoas que exercem ou exerceram cargos publicos
-            relevantes nos ultimos 5 anos, bem como familiares e associados.
+            <strong>Importante:</strong> PEP inclui pessoas que exercem ou exerceram cargos públicos
+            relevantes nos últimos 5 anos, bem como familiares e associados.
           </p>
         </div>
       </div>
@@ -1018,13 +1097,13 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           </div>
           <div>
             <h3 className="text-lg text-[#0f3c6e] font-semibold">FATCA/CRS</h3>
-            <p className="text-sm text-[#64748b]">Residencia fiscal</p>
+            <p className="text-sm text-[#64748b]">Residência fiscal</p>
           </div>
         </div>
 
         <div className="space-y-6">
           <div className="space-y-4">
-            <Label>Voce e cidadao ou residente americano?</Label>
+            <Label>Você é cidadão ou residente americano?</Label>
             <RadioGroup
               value={formData.isUsCitizen}
               onValueChange={(value) => updateForm("isUsCitizen", value as "yes" | "no")}
@@ -1032,7 +1111,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="no" id="us-no" />
                 <Label htmlFor="us-no" className="cursor-pointer">
-                  Nao
+                  Não
                 </Label>
               </div>
               <div className="flex items-center space-x-2">
@@ -1057,12 +1136,12 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
 
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Label className="text-sm">Residencias fiscais</Label>
+              <Label className="text-sm">Residências fiscais</Label>
               <select
                 value={taxResidencyCountryToAdd}
                 onChange={(event) => setTaxResidencyCountryToAdd(event.target.value)}
                 className="px-3 py-2 border-2 border-[#e5eaf2] rounded focus:outline-none focus:ring-2 focus:ring-[#154a84]"
-                title="Selecionar pais para adicionar"
+                title="Selecionar país para adicionar"
               >
                 {COUNTRIES.map((country) => (
                   <option key={country.code} value={country.name}>
@@ -1071,7 +1150,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
                 ))}
               </select>
               <Button type="button" variant="outline" size="sm" onClick={handleAddTaxResidency}>
-                + Adicionar pais
+                + Adicionar país
               </Button>
             </div>
 
@@ -1151,7 +1230,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           </div>
           <div>
             <h3 className="text-lg text-[#0f3c6e] font-semibold">Dados da empresa</h3>
-            <p className="text-sm text-[#64748b]">Informacoes cadastrais</p>
+            <p className="text-sm text-[#64748b]">Informações cadastrais</p>
           </div>
         </div>
 
@@ -1246,7 +1325,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="country-company">Pais</Label>
+            <Label htmlFor="country-company">País</Label>
             <select
               id="country-company"
               value={formData.country}
@@ -1353,7 +1432,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="no" id="pep-company-no" />
               <Label htmlFor="pep-company-no" className="cursor-pointer">
-                Nao
+                Não
               </Label>
             </div>
             <div className="flex items-center space-x-2">
@@ -1368,7 +1447,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         {formData.isPEP === "yes" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-blue-50 rounded-lg">
             <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="pepDetails-company">Detalhes da funcao PEP</Label>
+              <Label htmlFor="pepDetails-company">Detalhes da função PEP</Label>
               <Textarea
                 id="pepDetails-company"
                 rows={3}
@@ -1385,7 +1464,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="pepCountry-company">Pais</Label>
+              <Label htmlFor="pepCountry-company">País</Label>
               <Input
                 id="pepCountry-company"
                 value={formData.pepCountry}
@@ -1405,7 +1484,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           </div>
           <div>
             <h3 className="text-lg text-[#0f3c6e] font-semibold">FATCA/CRS</h3>
-            <p className="text-sm text-[#64748b]">Residencia fiscal</p>
+            <p className="text-sm text-[#64748b]">Residência fiscal</p>
           </div>
         </div>
 
@@ -1419,7 +1498,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="no" id="us-company-no" />
                 <Label htmlFor="us-company-no" className="cursor-pointer">
-                  Nao
+                  Não
                 </Label>
               </div>
               <div className="flex items-center space-x-2">
@@ -1444,12 +1523,12 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
 
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Label className="text-sm">Residencias fiscais</Label>
+              <Label className="text-sm">Residências fiscais</Label>
               <select
                 value={taxResidencyCountryToAdd}
                 onChange={(event) => setTaxResidencyCountryToAdd(event.target.value)}
                 className="px-3 py-2 border-2 border-[#e5eaf2] rounded focus:outline-none focus:ring-2 focus:ring-[#154a84]"
-                title="Selecionar pais para adicionar"
+                title="Selecionar país para adicionar"
               >
                 {COUNTRIES.map((country) => (
                   <option key={country.code} value={country.name}>
@@ -1458,7 +1537,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
                 ))}
               </select>
               <Button type="button" variant="outline" size="sm" onClick={handleAddTaxResidency}>
-                + Adicionar pais
+                + Adicionar país
               </Button>
             </div>
 
@@ -1536,8 +1615,8 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           <CurrencyDollarIcon className="w-6 h-6 text-[#154a84]" />
         </div>
         <div>
-          <h3 className="text-lg text-[#0f3c6e] font-semibold">Detalhes da subscricao</h3>
-          <p className="text-sm text-[#64748b]">Valor e informacoes bancarias</p>
+          <h3 className="text-lg text-[#0f3c6e] font-semibold">Detalhes da Subscrição</h3>
+          <p className="text-sm text-[#64748b]">Valor e informações bancárias</p>
         </div>
       </div>
 
@@ -1556,7 +1635,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             </select>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="subscriptionAmount">Valor da subscricao (USD)</Label>
+            <Label htmlFor="subscriptionAmount">Valor da Subscrição (USD)</Label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748b]">$</span>
               <Input
@@ -1614,7 +1693,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         </div>
         <div>
           <h3 className="text-lg text-[#0f3c6e] font-semibold">Upload de documentos</h3>
-          <p className="text-sm text-[#64748b]">Envie os documentos necessarios para analise</p>
+          <p className="text-sm text-[#64748b]">Envie os documentos necessarios para análise</p>
         </div>
       </div>
 
@@ -1632,7 +1711,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             : [
                 { id: "id_document", label: "Documento de identificacao" },
                 { id: "cpf_proof", label: "CPF" },
-                { id: "residency_proof", label: "Comprovante de residencia" },
+                { id: "residency_proof", label: "Comprovante de residência" },
                 { id: "other", label: "Outros" },
               ]
         }
@@ -1644,7 +1723,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           <ul className="list-disc pl-5 space-y-1">
             <li>Documento de identidade (RG/CNH) ou passaporte.</li>
             <li>Comprovante de CPF.</li>
-            <li>Comprovante de residencia (ultimos 3 meses).</li>
+            <li>Comprovante de residência (últimos 3 meses).</li>
           </ul>
         ) : (
           <ul className="list-disc pl-5 space-y-1">
@@ -1665,8 +1744,8 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           <EyeIcon className="w-6 h-6 text-[#154a84]" />
         </div>
         <div>
-          <h3 className="text-lg text-[#0f3c6e] font-semibold">Revisao</h3>
-          <p className="text-sm text-[#64748b]">Confira as informacoes antes de prosseguir</p>
+          <h3 className="text-lg text-[#0f3c6e] font-semibold">Revisão</h3>
+          <p className="text-sm text-[#64748b]">Confira as informações antes de prosseguir</p>
         </div>
       </div>
 
@@ -1764,7 +1843,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
 
         <div className="bg-[#f0f4f8] rounded-lg p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h4 className="text-[#0f3c6e] font-semibold">Subscricao</h4>
+            <h4 className="text-[#0f3c6e] font-semibold">Subscrição</h4>
             <button
               onClick={() => setCurrentStep(3)}
               className="text-sm text-[#154a84] hover:underline flex items-center gap-1"
@@ -1799,10 +1878,10 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             />
             <div className="space-y-1">
               <Label htmlFor="terms" className="cursor-pointer text-sm">
-                Li e concordo com os termos e confirmo que as informacoes sao verdadeiras.
+                Li e concordo com os termos e confirmo que as informações sao verdadeiras.
               </Label>
               <p className="text-xs text-[#64748b]">
-                Essa declaracao e obrigatoria para o envio da subscricao.
+                Essa declaracao e obrigatoria para o envio da Subscrição.
               </p>
             </div>
           </div>
@@ -1818,19 +1897,19 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           <PencilSquareIcon className="w-6 h-6 text-[#154a84]" />
         </div>
         <div>
-          <h3 className="text-lg text-[#0f3c6e] font-semibold">Assinatura eletronica</h3>
-          <p className="text-sm text-[#64748b]">Finalize com a assinatura digital</p>
+          <h3 className="text-lg text-[#0f3c6e] font-semibold">Assinatura eletrônica</h3>
+          <p className="text-sm text-[#64748b]">Finalize a Subscrição com a assinatura eletrônica</p>
         </div>
       </div>
 
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h4 className="text-sm text-[#0f3c6e] font-semibold mb-2">Como funciona</h4>
+            <h4 className="text-sm text-[#0f3c6e] font-semibold mb-2">Fluxo de assinatura</h4>
             <ul className="space-y-2 text-sm text-[#475569]">
-              <li>Geramos os documentos com os dados preenchidos.</li>
-              <li>A assinatura e aberta pela Dropbox Sign no proprio navegador.</li>
-              <li>Apos concluir, o status muda para Assinatura concluida.</li>
+              <li>O documento é preenchido automaticamente com seus dados.</li>
+              <li>A assinatura ocorre no próprio navegador via Dropbox Sign.</li>
+              <li>Ao concluir, o status é atualizado para “Assinado”.</li>
             </ul>
           </div>
           <span
@@ -1843,16 +1922,14 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label htmlFor="signerName">Nome do signatario</Label>
+          <Label htmlFor="signerName">Nome do signatário</Label>
           <Input
             id="signerName"
             value={signerName}
             onChange={(event) => setSignerName(event.target.value)}
             placeholder="Nome completo"
           />
-          <p className="text-xs text-[#64748b]">
-            Use o nome completo que deve aparecer na assinatura.
-          </p>
+              <p className="text-xs text-[#64748b]">Informe o nome exatamente como deve constar na assinatura.</p>
         </div>
         <div className="space-y-2">
           <Label>Documento gerado</Label>
@@ -1860,11 +1937,9 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             <DocumentTextIcon className="w-5 h-5 text-[#154a84]" />
             <div className="flex-1 min-w-0">
               <p className="text-sm text-[#0f172a] truncate">
-                {generatedDocument?.fileName || "Ainda nao gerado"}
+                {generatedDocument?.fileName || "Ainda não gerado"}
               </p>
-              <p className="text-xs text-[#64748b]">
-                O PDF sera criado automaticamente quando a assinatura for iniciada.
-              </p>
+              <p className="text-xs text-[#64748b]">O PDF será gerado automaticamente ao iniciar a assinatura.</p>
             </div>
             {generatedDocument?.url && (
               <a
@@ -1895,10 +1970,10 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
           ) : signatureStatus === "completed" ? (
             <>
               <CheckCircleIcon className="w-5 h-5 mr-2" />
-              Assinatura concluida
+              Assinatura concluída
             </>
           ) : (
-            <>Iniciar assinatura eletronica</>
+            <>Iniciar assinatura eletrônica</>
           )}
         </Button>
         {signatureRequestId && (
@@ -1918,18 +1993,14 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         <div className="flex items-start gap-3 border border-green-200 bg-green-50 rounded-lg p-4">
           <CheckCircleIcon className="w-6 h-6 text-green-600" />
           <div>
-            <p className="text-sm text-green-700 font-medium">
-              Documento assinado com sucesso
-            </p>
-            <p className="text-xs text-green-600 mt-1">
-              O status foi atualizado e voce pode concluir a subscricao.
-            </p>
+            <p className="text-sm text-green-700 font-medium">Documento assinado com sucesso</p>
+            <p className="text-xs text-green-600 mt-1">Status atualizado. Você pode concluir a Subscrição.</p>
           </div>
         </div>
       )}
 
       <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-xs text-amber-900">
-        <strong>Aviso legal:</strong> Assinaturas eletronicas sao validas e vinculantes conforme a
+        <strong>Aviso legal:</strong> Assinaturas eletrônicas sao validas e vinculantes conforme a
         legislacao aplicavel.
       </div>
     </div>
@@ -1940,7 +2011,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
     if (!formData.taxResidencies.length) {
       return (
         <p className="text-sm text-[#64748b]">
-          Adicione pelo menos um pais de residencia fiscal.
+          Adicione pelo menos um pais de residência fiscal.
         </p>
       );
     }
@@ -1951,9 +2022,9 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
         className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 border border-[#e5eaf2] rounded-lg"
       >
         <div className="space-y-2">
-          <Label>Pais</Label>
+          <Label>País</Label>
           <select
-            title="Pais de residencia fiscal"
+            title="País de residência fiscal"
             value={entry.country}
             onChange={(event) => updateTaxResidency(index, "country", event.target.value)}
             className="w-full px-3 py-2 border-2 border-[#e5eaf2] rounded focus:outline-none focus:ring-2 focus:ring-[#154a84]"
@@ -2012,7 +2083,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       <div className="text-center">
-        <h1 className="text-2xl font-semibold text-[#0f3c6e]">Nova subscricao</h1>
+        <h1 className="text-2xl font-semibold text-[#0f3c6e]">Nova Subscrição</h1>
         <p className="text-sm text-[#475569] mt-2">Netz Private Credit Fund</p>
       </div>
 
@@ -2052,7 +2123,7 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
             ) : (
               <>
                 <CheckCircleIcon className="w-5 h-5" />
-                Finalizar subscricao
+                Finalizar Subscrição
               </>
             )}
           </Button>
@@ -2061,4 +2132,9 @@ export function SubscriptionExtended({ onComplete }: SubscriptionExtendedProps) 
     </div>
   );
 }
+
+
+
+
+
 
